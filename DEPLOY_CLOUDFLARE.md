@@ -28,29 +28,29 @@ Mesmo assim, configure também `NODE_VERSION=22` nas variáveis de ambiente do C
 
 ## 2. Configuração do GitHub
 
-1. Crie um repositório **privado** no GitHub (ex.: `neo-mei`), sem inicializar com README/gitignore para evitar conflitos no primeiro envio.
-2. Exporte ou baixe o código-fonte do projeto.
-3. Antes do primeiro `git push`, verifique localmente que **nenhum arquivo `.env*` real** (como `.env.local`) está sendo versionado:
+1. Crie um repositório **privado** no GitHub (ex.: `neomeioficial/neo-mei`), sem inicializar com README/gitignore para evitar conflitos no primeiro envio.
+2. Exporte ou sincronize o código-fonte do projeto.
+3. Antes do `git push`, verifique que **nenhum arquivo `.env*` real** (como `.env.local`) está sendo versionado:
    - O `.gitignore` já bloqueia `.env`, `.env.*`, `.aistudio/`, `.wrangler/`, `dist/`, `node_modules/`, `*.pem`, `*.key`, `client_secret*.json` e `service-account*.json`, preservando apenas `.env.example`.
-4. Gere o arquivo de lock limpo (`package-lock.json`) localmente com Node 22 antes do primeiro commit (recomendado para builds determinísticos no Cloudflare Pages):
+4. O repositório já inclui `package.json` com versões exatas mutuamente compatíveis e **`package-lock.json` (`lockfileVersion: 3`)** validado com instalação limpa (`npm ci`, sem `--force` e sem `--legacy-peer-deps`).
+   - Sempre mantenha `package-lock.json` versionado no GitHub para garantir builds determinísticos no Cloudflare Pages.
+   - Caso atualize alguma dependência no futuro, regenere o lockfile com Node 22:
 
 ```bash
 node -v                # deve exibir v22.12.0 ou superior
-npm install            # gera package-lock.json compatível com package.json
+npm ci                 # valida instalação limpa a partir do package-lock.json
 npm run lint           # verifica TypeScript (tsc --noEmit)
 npm test               # executa os testes automatizados
 npm run build          # valida a geração da pasta dist/
 ```
 
-5. Inicialize e publique no GitHub:
+5. Envio das alterações ao GitHub:
 
 ```bash
-git init -b main
 git status             # confirme que .env.local NÃO aparece na lista
-git add .
-git commit -m "chore: prepara NEO MEI para Cloudflare Pages"
-git remote add origin https://github.com/<SEU_USUARIO>/neo-mei.git
-git push -u origin main
+git add package.json package-lock.json DEPLOY_CLOUDFLARE.md
+git commit -m "fix: resolve conflito de peer dependency e fixa lockfile para Cloudflare Pages"
+git push origin main
 ```
 
 ---
