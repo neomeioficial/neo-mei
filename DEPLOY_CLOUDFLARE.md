@@ -75,7 +75,7 @@ git push origin main
 | Variável | Valor | Obrigatória |
 | --- | --- | --- |
 | `NODE_VERSION` | `22` | Sim |
-| `VITE_SUPABASE_URL` | `https://vyqwkhrarxpkzgzlorq.supabase.co` | Sim |
+| `VITE_SUPABASE_URL` | `https://vyqwkhrarxpkzggzlorq.supabase.co` | Sim |
 | `VITE_SUPABASE_ANON_KEY` | Chave pública **Publishable** (`sb_publishable_...`) do projeto Supabase | Sim |
 
 > **Regras de segurança obrigatórias:**
@@ -109,7 +109,7 @@ Após o Cloudflare Pages gerar a URL (ex.: `https://neo-mei.pages.dev` ou domín
 
 - **Authorized redirect URIs** permanece apontando exclusivamente para o callback do Supabase:
   ```text
-  https://vyqwkhrarxpkzgzlorq.supabase.co/auth/v1/callback
+  https://vyqwkhrarxpkzggzlorq.supabase.co/auth/v1/callback
   ```
 - Não é necessário adicionar a URL do Cloudflare Pages como callback do Google, pois quem conclui a troca OAuth com o Google é o Supabase Auth.
 
